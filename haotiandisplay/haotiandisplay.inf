@@ -1,0 +1,55 @@
+; SPDX-License-Identifier: BSD-2-Clause-Patent
+;
+; haotiandisplay.inf - Dedicated Windows 11 ARM64 Monitor Class Driver Package
+;                      for Xiaomi 15 Pro Internal LTPO AMOLED Panel (MONITOR\XMI8750)
+;                      Supports 1-120Hz LTPO VRR / DRR, 1440x3200 / 1080x2400 / 900x2000 / 720x1600,
+;                      and 0/90/180/270 degree display rotation.
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Monitor
+ClassGUID   = {4d36e96e-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+DriverVer   = 12/08/2026,31.0.100.2027
+CatalogFile = haotiandisplay.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[Manufacturer]
+%MfgName% = HaotianMonitor,NTarm64
+
+[HaotianMonitor.NTarm64]
+%DeviceDesc% = HaotianMon_Inst, MONITOR\XMI8750
+
+[HaotianMon_Inst.NT]
+Include = monitor.inf
+Needs   = PnPMonitor.Install
+AddReg  = HaotianMon_AddReg
+
+[HaotianMon_Inst.NT.Services]
+Include = monitor.inf
+Needs   = PnPMonitor.Install.Services
+
+[HaotianMon_Inst.NT.WMI]
+Include = monitor.inf
+Needs   = PnPMonitor.Install.WMI
+
+[HaotianMon_Inst.NT.HW]
+AddReg  = HaotianMon_HW_AddReg
+
+[HaotianMon_AddReg]
+HKR,"MODES\1440,3200",Mode1,,"1.0-410.0,1.0-120.0,+,+"
+HKR,,DPMS,,1
+HKR,,VSyncSupported,,1
+
+[HaotianMon_HW_AddReg]
+; 256-byte EDID 1.4 + CEA-861 CTA-EXT (Block 0: 1440x3200@120Hz + LTPO VRR 1-120Hz + @60Hz, Block 1: 90/48Hz + 1080p/900p/720p)
+HKR,EDID_OVERRIDE,"0",0x00000001,00,FF,FF,FF,FF,FF,FF,00,61,A9,50,87,01,00,00,00,01,24,01,04,A5,16,31,78,0B,EE,91,A3,54,4C,99,26,0F,50,54,00,00,00,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,01,DB,E3,A0,40,50,80,20,C0,10,10,44,00,DC,EA,01,00,00,1E,00,00,00,FD,08,01,78,01,96,3C,00,0A,20,20,20,20,20,20,00,00,00,FC,00,58,69,61,6F,6D,69,20,31,35,20,50,72,6F,ED,71,A0,40,50,80,20,C0,10,10,44,00,DC,EA,01,00,00,1E,01,23
+HKR,EDID_OVERRIDE,"1",0x00000001,02,03,04,00,E4,AA,A0,40,50,80,20,C0,10,10,44,00,DC,EA,01,00,00,1E,24,5B,A0,40,50,80,20,C0,10,10,44,00,DC,EA,01,00,00,1E,6A,82,38,40,40,60,20,90,10,10,44,00,DC,EA,01,00,00,1E,35,41,38,40,40,60,20,90,10,10,44,00,DC,EA,01,00,00,1E,D2,5B,84,40,30,D0,20,70,10,10,44,00,DC,EA,01,00,00,1E,F9,3B,D0,40,20,40,20,60,10,10,44,00,DC,EA,01,00,00,1E,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,7D
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Xiaomi / CSOT"
+DeviceDesc   = "Xiaomi 15 Pro LTPO AMOLED 120Hz VRR Display"

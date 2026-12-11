@@ -1,0 +1,12 @@
+LIBRARY storport.sys
+EXPORTS
+StorPortInitialize
+StorPortGetDeviceBase
+StorPortGetUncachedExtension
+StorPortGetPhysicalAddress
+StorPortGetVirtualAddress
+StorPortGetScatterGatherList
+StorPortStallExecution
+StorPortSynchronizeAccess
+StorPortNotification
+StorPortDebugPrint

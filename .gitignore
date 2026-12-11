@@ -1,0 +1,13 @@
+# Compiler outputs and temporary signing staging folders
+build/
+cat_stage/
+*.obj
+*.o
+*.res
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.tmp
+*.log

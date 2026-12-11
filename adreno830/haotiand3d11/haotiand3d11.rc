@@ -1,0 +1,28 @@
+1 VERSIONINFO
+ FILEVERSION 31,0,100,2026
+ PRODUCTVERSION 31,0,100,2026
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x4L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Xiaomi Haotian Project\0"
+            VALUE "FileDescription", "Qualcomm Adreno 830 Native DirectX 11 User-Mode Display Driver\0"
+            VALUE "FileVersion", "31.0.100.2026\0"
+            VALUE "InternalName", "haotiand3d11.dll\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Xiaomi Haotian Project\0"
+            VALUE "OriginalFilename", "haotiand3d11.dll\0"
+            VALUE "ProductName", "Qualcomm Adreno 830 GPU Driver\0"
+            VALUE "ProductVersion", "31.0.100.2026\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

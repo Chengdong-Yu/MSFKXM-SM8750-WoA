@@ -1,0 +1,79 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+DriverVer   = 12/02/2026,1.0.0.0
+CatalogFile = haotianwifi.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotianwifi.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%DeviceDesc% = HaotianWifi_Acpi_Inst, ACPI\HTN110E
+%DeviceDesc% = HaotianWifi_Acpi_Inst, ACPI\VEN_HTN&DEV_110E
+%DeviceDesc% = HaotianWifi_Inst, PCI\VEN_17CB&DEV_110E
+%DeviceDesc% = HaotianWifi_Inst, PCI\VEN_17CB&DEV_110E&REV_01
+
+[HaotianWifi_Acpi_Inst.NT]
+Characteristics = 0x84 ; NCF_HAS_UI | NCF_PHYSICAL
+BusType         = 1    ; Internal (ACPI-enumerated PCIe0 endpoint)
+*IfType         = 71   ; IF_TYPE_IEEE80211
+*MediaType      = 16   ; NdisMediumNative802_11
+*PhysicalMediaType = 9 ; NdisPhysicalMediumNative802_11
+CopyFiles       = @haotianwifi.sys
+AddReg          = HaotianWifi_Reg
+
+[HaotianWifi_Acpi_Inst.NT.Services]
+AddService = haotianwifi, 0x00000002, HaotianWifi_Service_Inst
+
+[HaotianWifi_Inst.NT]
+Characteristics = 0x84 ; NCF_HAS_UI | NCF_PHYSICAL
+BusType         = 5    ; PCI
+*IfType         = 71   ; IF_TYPE_IEEE80211
+*MediaType      = 16   ; NdisMediumNative802_11
+*PhysicalMediaType = 9 ; NdisPhysicalMediumNative802_11
+CopyFiles       = @haotianwifi.sys
+AddReg          = HaotianWifi_Reg
+
+[HaotianWifi_Reg]
+HKR, Ndi,            Service,    0, "haotianwifi"
+HKR, Ndi\Interfaces, UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces, LowerRange, 0, "wlan,ethernet,vwifi"
+
+[HaotianWifi_Inst.NT.HW]
+AddReg = HaotianWifi_Msi_Reg
+
+[HaotianWifi_Msi_Reg]
+HKR, "Interrupt Management", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MessageNumberLimit, 0x00010001, 32
+
+[HaotianWifi_Inst.NT.Services]
+AddService = haotianwifi, 0x00000002, HaotianWifi_Service_Inst
+
+[HaotianWifi_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\haotianwifi.sys
+LoadOrderGroup = NDIS
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Qualcomm / Xiaomi"
+DiskName     = "Haotian Peach Wi-Fi 7 Driver Disk"
+DeviceDesc   = "Qualcomm FastConnect 7900 (Peach v2 / WCN7861) Wi-Fi 7 Adapter"
+ServiceDesc  = "Xiaomi 15 Pro Qualcomm Peach v2 NDIS 6.30 Wi-Fi Miniport Driver"

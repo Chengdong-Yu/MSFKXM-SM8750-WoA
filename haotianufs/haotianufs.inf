@@ -1,0 +1,55 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = SCSIAdapter
+ClassGuid   = {4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+DriverVer   = 12/01/2026,1.0.0.0
+CatalogFile = haotianufs.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotianufs.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%DeviceDesc% = HaotianUfs_Inst, ACPI\HTN8750
+
+[HaotianUfs_Inst.NT]
+CopyFiles = @haotianufs.sys
+
+[HaotianUfs_Inst.NT.Services]
+AddService = haotianufs, 0x00000002, HaotianUfs_Service_Inst
+
+[HaotianUfs_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 0
+ErrorControl   = 1
+ServiceBinary  = %12%\haotianufs.sys
+LoadOrderGroup = SCSI Miniport
+AddReg         = HaotianUfs_Reg
+
+[HaotianUfs_Reg]
+HKR, "Parameters\PnpInterface", "0",  0x00010001, 0x00000001
+HKR, "Parameters\PnpInterface", "5",  0x00010001, 0x00000001
+HKR, "Parameters\PnpInterface", "15", 0x00010001, 0x00000001
+HKR, "Parameters\PnpInterface", "17", 0x00010001, 0x00000001
+HKR, "Parameters\Device", "BusType",  0x00010001, 0x00000013
+HKR, "Parameters", "BusType",         0x00010001, 0x00000013
+HKR, "Parameters", "IoTimeoutValue",  0x00010001, 0x0000001E
+HKR, "Parameters", "StorageSupportedFeatures", 0x00010001, 0x00000001
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Qualcomm / Xiaomi"
+DiskName     = "Haotian UFS 4.0 Driver Disk"
+DeviceDesc   = "Xiaomi 15 Pro (SM8750) UFS 4.0 Host Controller"
+ServiceDesc  = "Xiaomi 15 Pro UFS 4.0 Storport Miniport"

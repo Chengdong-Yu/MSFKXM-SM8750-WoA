@@ -1,0 +1,75 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+DriverVer   = 12/10/2026,1.0.0.0
+CatalogFile = haotiansoc.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotiansoc.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%Desc.USB0% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0A60
+%Desc.USB0% = HaotianSoc_Inst, ACPI\HTN0A60
+%Desc.SPMI% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0C40
+%Desc.SPMI% = HaotianSoc_Inst, ACPI\HTN0C40
+%Desc.IPCC% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0406
+%Desc.IPCC% = HaotianSoc_Inst, ACPI\HTN0406
+%Desc.ADSP% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0300
+%Desc.ADSP% = HaotianSoc_Inst, ACPI\HTN0300
+%Desc.NSP0% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_3230
+%Desc.NSP0% = HaotianSoc_Inst, ACPI\HTN3230
+%Desc.VID0% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0AA0
+%Desc.VID0% = HaotianSoc_Inst, ACPI\HTN0AA0
+%Desc.TSEN% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0C22
+%Desc.TSEN% = HaotianSoc_Inst, ACPI\HTN0C22
+%Desc.CPCP% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_1783
+%Desc.CPCP% = HaotianSoc_Inst, ACPI\HTN1783
+%Desc.BTHU% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_0898
+%Desc.BTHU% = HaotianSoc_Inst, ACPI\HTN0898
+%Desc.QUP0% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_09C0
+%Desc.QUP0% = HaotianSoc_Inst, ACPI\HTN09C0
+%Desc.MMU0% = HaotianSoc_Inst, ACPI\VEN_HTN&DEV_1500
+%Desc.MMU0% = HaotianSoc_Inst, ACPI\HTN1500
+
+[HaotianSoc_Inst.NT]
+CopyFiles = @haotiansoc.sys
+
+[HaotianSoc_Inst.NT.Services]
+AddService = haotiansoc, 0x00000002, HaotianSoc_Service_Inst
+
+[HaotianSoc_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\haotiansoc.sys
+LoadOrderGroup = Extended Base
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Qualcomm / Xiaomi"
+DiskName     = "Haotian SM8750 Platform SoC Driver Disk"
+ServiceDesc  = "Xiaomi 15 Pro (SM8750) Platform & Subsystem WDM Driver"
+Desc.USB0    = "Qualcomm SM8750 USB 3.2 Gen2 (DWC3 / SSUSB) Controller"
+Desc.SPMI    = "Qualcomm SM8750 SPMI PMIC Arbiter v7"
+Desc.IPCC    = "Qualcomm SM8750 IPCC & AOSS QMP Mailbox Controller"
+Desc.ADSP    = "Qualcomm SM8750 Hexagon ADSP Subsystem"
+Desc.NSP0    = "Qualcomm SM8750 Hexagon CDSP / NPU Subsystem"
+Desc.VID0    = "Qualcomm SM8750 Iris Video Codec v2"
+Desc.TSEN    = "Qualcomm SM8750 TSENS v2 Thermal Sensors"
+Desc.CPCP    = "Qualcomm SM8750 CPUCP v2 & SCMI Telemetry Mailbox"
+Desc.BTHU    = "Qualcomm SM8750 Bluetooth GENI High-Speed UART"
+Desc.QUP0    = "Qualcomm SM8750 QUPv3 GENI Serial Engine Wrapper"
+Desc.MMU0    = "Qualcomm SM8750 APPS SMMU-500 System IOMMU"

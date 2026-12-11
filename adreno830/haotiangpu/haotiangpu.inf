@@ -1,0 +1,77 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Display
+ClassGUID   = {4d36e968-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+DriverVer   = 12/04/2026,31.0.100.2026
+CatalogFile = haotiangpu.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+HaotianGpu_Drv = 13
+HaotianGpu_Umd = 11
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotiangpu.sys       = 1,,
+haotiand3d11.dll     = 1,,
+haotiand3d12.dll     = 1,,
+vulkan_freedreno.dll = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%DeviceDesc% = HaotianGpu_Inst, ACPI\HTN0830
+%DeviceDesc% = HaotianGpu_Inst, ACPI\VEN_HTN&DEV_0830
+%DeviceDesc% = HaotianGpu_Inst, ACPI\QCOM0830
+
+[HaotianGpu_Inst.NT]
+FeatureScore = D1
+CopyFiles    = HaotianGpu_Drv, HaotianGpu_Umd
+AddReg       = HaotianGpu_Reg
+
+[HaotianGpu_Drv]
+haotiangpu.sys
+haotiand3d11.dll
+haotiand3d12.dll
+vulkan_freedreno.dll
+
+[HaotianGpu_Umd]
+haotiand3d11.dll
+haotiand3d12.dll
+vulkan_freedreno.dll
+
+[HaotianGpu_Reg]
+HKR,, InstalledDisplayDrivers, 0x00010000, haotiand3d11, haotiand3d11, haotiand3d11, haotiand3d12
+HKR,, UserModeDriverName,      0x00010000, <>, %13%\haotiand3d11.dll, %13%\haotiand3d11.dll, %13%\haotiand3d12.dll
+HKR,, UserModeDriverNameWow,   0x00010000, <>, haotiand3d11.dll, haotiand3d11.dll, haotiand3d12.dll
+HKR,, HwQueuedRenderPacketGroupLimitPerNode, 0x00000001, 00,00,00,04
+HKR,, VulkanDriverName,        0x00000000, "%11%\freedreno_icd.aarch64.json"
+HKR,, VgaCompatible,           0x00010001, 0
+HKR,, HardwareInformation.AdapterString, 0x00000000, "Qualcomm Adreno (TM) 830 GPU"
+HKR,, HardwareInformation.ChipType,      0x00000000, "Adreno 830v2 (0x44050001)"
+HKR,, HardwareInformation.DacType,       0x00000000, "Internal MIPI-DSI 1440x3200"
+HKR,, HardwareInformation.MemorySize,    0x00010001, 0xFFF00000
+HKR,, HardwareInformation.qwMemorySize,  0x000B0001, 0x0000000200000000
+
+[HaotianGpu_Inst.NT.Services]
+AddService = haotiangpu, 0x00000002, HaotianGpu_Service_Inst
+
+[HaotianGpu_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 0
+ServiceBinary  = %13%\haotiangpu.sys
+LoadOrderGroup = Video
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Qualcomm / Mesa Turnip"
+DiskName     = "Haotian Adreno 830 GPU Driver Disk"
+DeviceDesc   = "Qualcomm Adreno (TM) 830 GPU"
+ServiceDesc  = "Xiaomi 15 Pro Adreno 830v2 WDDM 2.0 Display & 3D KMD"

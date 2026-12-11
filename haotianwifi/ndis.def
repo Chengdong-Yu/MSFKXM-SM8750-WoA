@@ -1,0 +1,20 @@
+LIBRARY ndis.sys
+EXPORTS
+NdisAllocateMdl
+NdisAllocateNetBufferAndNetBufferList
+NdisAllocateNetBufferListPool
+NdisFreeMdl
+NdisFreeNetBufferList
+NdisFreeNetBufferListPool
+NdisMDeregisterInterruptEx
+NdisMDeregisterMiniportDriver
+NdisMGetBusData
+NdisMGetDeviceProperty
+NdisMIndicateReceiveNetBufferLists
+NdisMIndicateStatusEx
+NdisMOidRequestComplete
+NdisMRegisterInterruptEx
+NdisMRegisterMiniportDriver
+NdisMSendNetBufferListsComplete
+NdisMSetBusData
+NdisMSetMiniportAttributes

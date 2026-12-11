@@ -1,0 +1,51 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+DriverVer   = 12/10/2026,1.0.0.0
+CatalogFile = haotianbuttons.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotianbuttons.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%DeviceDesc% = HaotianButtons_Inst, ACPI\VEN_ACPI&DEV_0011
+%DeviceDesc% = HaotianButtons_Inst, ACPI\ACPI0011
+
+[HaotianButtons_Inst.NT]
+CopyFiles = @haotianbuttons.sys
+
+[HaotianButtons_Inst.NT.HW]
+AddReg = HaotianButtons_HW_Reg
+
+[HaotianButtons_HW_Reg]
+HKR,,"WakeEnabled",0x00010001,1
+
+[HaotianButtons_Inst.NT.Services]
+AddService = haotianbuttons, 0x00000002, HaotianButtons_Service_Inst
+
+[HaotianButtons_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\haotianbuttons.sys
+LoadOrderGroup = Extended Base
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Xiaomi / Qualcomm"
+DiskName     = "Haotian Generic Buttons Driver Disk"
+DeviceDesc   = "Generic Button Device (ACPI0011 - Power & Volume)"
+ServiceDesc  = "Xiaomi 15 Pro ACPI0011 Generic Button HID Minidriver"

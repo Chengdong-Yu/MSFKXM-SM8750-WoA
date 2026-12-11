@@ -1,0 +1,51 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+DriverVer   = 12/02/2026,1.0.0.0
+CatalogFile = haotiantouch.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+haotiantouch.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Haotian,NTarm64
+
+[Haotian.NTarm64]
+%DeviceDesc% = HaotianTouch_Inst, ACPI\HTN3910
+%DeviceDesc% = HaotianTouch_Inst, ACPI\VEN_HTN&DEV_3910
+
+[HaotianTouch_Inst.NT]
+CopyFiles = @haotiantouch.sys
+
+[HaotianTouch_Inst.NT.HW]
+AddReg = HaotianTouch_HW_Reg
+
+[HaotianTouch_HW_Reg]
+HKR,,"WakeEnabled",0x00010001,0
+
+[HaotianTouch_Inst.NT.Services]
+AddService = haotiantouch, 0x00000002, HaotianTouch_Service_Inst
+
+[HaotianTouch_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\haotiantouch.sys
+LoadOrderGroup = Extended Base
+
+[Strings]
+ProviderName = "Xiaomi Haotian Project"
+MfgName      = "Synaptics / Xiaomi"
+DiskName     = "Haotian Touch Screen Driver Disk"
+DeviceDesc   = "Xiaomi 15 Pro (SM8750) Synaptics S3910P Touch Screen"
+ServiceDesc  = "Xiaomi 15 Pro Synaptics S3910P HID Touch Minidriver"

@@ -1,0 +1,3 @@
+LIBRARY haotiand3d11
+EXPORTS
+    OpenAdapter10_2
