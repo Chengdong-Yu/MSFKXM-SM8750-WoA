@@ -1,4 +1,4 @@
-# Haotian Windows 11 ARM64 Drivers
+# Haotian Windows on ARM Drivers
 
 适用于Xiaomi 15 Pro （`codename:haotian`） Snapdragon 8 Elite（`SM8750`）的 Windows on ARM 开源驱动与脚本仓库。
 
