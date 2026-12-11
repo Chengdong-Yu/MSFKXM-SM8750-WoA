@@ -2,7 +2,8 @@
 $ErrorActionPreference = "Stop"
 
 $script:HaotianCertSubject = "CN=Haotian UFS Test Signing Root"
-$script:DriversRoot = Split-Path -Parent $PSScriptRoot
+$script:RepoRoot = Split-Path -Parent $PSScriptRoot
+$script:DriversRoot = Join-Path $script:RepoRoot "drivers"
 
 function Get-HaotianSigningCert {
     param(
