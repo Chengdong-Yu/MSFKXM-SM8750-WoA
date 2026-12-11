@@ -11,3 +11,4 @@ cat_stage/
 *.idb
 *.tmp
 *.log
+*.cat
